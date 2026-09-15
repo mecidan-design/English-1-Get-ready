@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English 1: Get ready! - Level 7: The Past and Comparisons</title>
+<style>
+/* =========================================================
+   ENGLISH 1: GET READY!  -  dibujito de los 90.
+   Sin fuentes externas y SIN SONIDO.
+   ========================================================= */
+:root{
+  --negro:#141414;
+  --crema:#FFF8E7; --papel:#FFFDF5;
+  --rosa:#FF3D7F; --turquesa:#00C2CB; --amarillo:#FFD23F;
+  --naranja:#FF7A1A; --lima:#8FE04A; --violeta:#7B3FF2;
+  --rojo:#EF2B2D; --azul:#2D7DD2; --uva:#3B1D6E;
+  --gris:#6B6B6B;
+  --titulo:"Arial Black","Arial Bold",Impact,"Franklin Gothic Heavy",
+           "Trebuchet MS",Arial,sans-serif;
+  --cuerpo:"Trebuchet MS",Verdana,"Segoe UI",Arial,sans-serif;
+  --linea:4px solid var(--negro);
+  --sombra:6px 6px 0 var(--negro);
+  --sombra-chica:4px 4px 0 var(--negro);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--cuerpo); color:var(--negro); min-height:100vh;
+  padding:20px 14px 0; line-height:1.55;
+  background:
+    /* puntos de trama */
+    radial-gradient(circle, rgba(0,0,0,.14) 1.6px, transparent 1.7px) 0 0/22px 22px,
+    /* rayas diagonales bien de bumper */
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,.10) 0 26px, rgba(0,0,0,.05) 26px 52px),
+    linear-gradient(170deg, var(--violeta) 0%, #9A46E0 40%, var(--turquesa) 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:920px;margin:0 auto}
+
+/* ---------- tipografia ---------- */
+h1,h2,h3,.tag,.btn,.pickbtn,.opt,.token,.zt{font-family:var(--titulo)}
+h1,h2,h3{text-transform:uppercase; letter-spacing:.5px; line-height:1.02}
+
+/* Texto "sticker": relleno claro, contorno negro y sombra dura de color.
+   Es el truco que da el aire de logo de dibujito. */
+.sticker{
+  color:var(--crema);
+  -webkit-text-stroke:3px var(--negro);
+  paint-order:stroke fill;
+  text-shadow:5px 5px 0 var(--negro);
+}
+
+/* ---------- cabecera ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:var(--rosa);
+  border:6px solid var(--negro); border-radius:26px;
+  box-shadow:10px 10px 0 var(--negro);
+  padding:24px 26px 26px; margin-bottom:26px;
+  transform:rotate(-.7deg);
+}
+/* rayos de sol detras del titulo */
+.hero:before{
+  content:""; position:absolute; left:50%; top:-60%;
+  width:150%; height:220%; transform:translateX(-50%);
+  background:repeating-conic-gradient(from 0deg at 50% 50%,
+    rgba(255,255,255,.22) 0deg 9deg, transparent 9deg 18deg);
+  pointer-events:none;
+}
+.hero > *{position:relative}
+.hero .tag{
+  display:inline-block; background:var(--amarillo); color:var(--negro);
+  border:var(--linea); border-radius:999px; padding:4px 15px;
+  font-size:.82rem; letter-spacing:2px; text-transform:uppercase;
+  box-shadow:var(--sombra-chica); transform:rotate(-2deg); margin-bottom:14px;
+}
+.hero h1{margin:0 0 12px; font-size:clamp(1.9rem,7.4vw,3.5rem)}
+.hero .goal{
+  background:var(--papel); border:var(--linea); border-radius:14px;
+  box-shadow:var(--sombra-chica); padding:11px 14px; margin:0;
+  font-size:.94rem; font-weight:600;
+}
+
+/* tira de damero, el motivo de la casa */
+.checker{
+  /* La altura tiene que ser igual al lado de la casilla, si no salen
+     rectangulos en vez de cuadrados y se ve como una tira de guiones. */
+  height:24px; margin:0 0 24px;
+  border:4px solid var(--negro); border-radius:8px;
+  box-shadow:var(--sombra-chica);
+  background:
+    repeating-conic-gradient(var(--negro) 0% 25%, var(--crema) 0% 50%) 0 0/24px 24px;
+}
+
+/* ---------- barra de progreso ---------- */
+.hud{
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  background:var(--amarillo); border:var(--linea); border-radius:16px;
+  box-shadow:var(--sombra); padding:11px 15px; margin-bottom:22px;
+}
+.hud .hudlab{
+  font-family:var(--titulo); text-transform:uppercase; letter-spacing:1.4px;
+  font-size:.8rem;
+}
+.segbar{display:flex; gap:5px; flex:1 1 180px; min-width:140px}
+.seg{
+  flex:1 1 0; height:18px; min-width:9px; background:var(--papel);
+  border:3px solid var(--negro); border-radius:5px;
+}
+.seg.on{background:var(--lima)}
+.seg.part{background:var(--naranja)}
+.hud .hudscore{font-size:.85rem; font-weight:700}
+
+/* ---------- tarjetas ---------- */
+.card{
+  background:var(--papel);
+  border:6px solid var(--negro); border-radius:22px;
+  box-shadow:9px 9px 0 var(--negro);
+  padding:20px 20px 22px; margin:0 0 28px; position:relative;
+}
+.card:nth-of-type(odd){transform:rotate(.45deg)}
+.card:nth-of-type(even){transform:rotate(-.45deg)}
+/* cada parte tiene su color, como los segmentos de un bumper */
+.card.partA{background:linear-gradient(180deg,#E9FBFF 0 78px,var(--papel) 78px)}
+.card.partB{background:linear-gradient(180deg,#FFE9F2 0 78px,var(--papel) 78px)}
+.card.partC{background:linear-gradient(180deg,#EDFBE0 0 78px,var(--papel) 78px)}
+.card.partR{background:linear-gradient(180deg,#FFF0DE 0 78px,var(--papel) 78px)}
+.card.partX{background:linear-gradient(180deg,#FFF7CC 0 78px,var(--papel) 78px)}
+.card .tag{
+  display:inline-block; color:var(--crema); background:var(--negro);
+  border-radius:999px; padding:3px 14px; font-size:.74rem;
+  letter-spacing:2px; text-transform:uppercase; transform:rotate(-1.6deg);
+}
+.card h2{
+  margin:8px 0 4px; font-size:clamp(1.2rem,4.2vw,1.85rem); color:var(--uva);
+}
+.card h3{
+  margin:22px 0 10px; font-size:1rem; color:var(--negro);
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.card h3 .num{
+  background:var(--turquesa); border:3px solid var(--negro); border-radius:999px;
+  padding:2px 11px; box-shadow:3px 3px 0 var(--negro);
+}
+.icon{
+  display:inline-block; background:var(--amarillo); border:3px solid var(--negro);
+  border-radius:9px; padding:1px 7px; font-size:1rem; line-height:1.35;
+  box-shadow:3px 3px 0 var(--negro); transform:rotate(-3deg);
+}
+.sub{color:var(--gris); font-size:.88rem; margin:.2rem 0 1rem; font-weight:600}
+
+/* ---------- tablas del booklet ---------- */
+.booktable{
+  width:100%; border-collapse:separate; border-spacing:0;
+  margin:12px 0 6px; font-size:.9rem;
+  border:var(--linea); border-radius:12px; overflow:hidden;
+  box-shadow:var(--sombra-chica);
+}
+.booktable th,.booktable td{
+  border-bottom:3px solid var(--negro); border-right:3px solid var(--negro);
+  padding:9px 11px; text-align:left; background:var(--papel);
+}
+.booktable tr:last-child th,.booktable tr:last-child td{border-bottom:none}
+.booktable th:last-child,.booktable td:last-child{border-right:none}
+.booktable th{
+  background:var(--violeta); color:var(--crema);
+  font-family:var(--titulo); text-transform:uppercase; letter-spacing:1px;
+  font-size:.8rem;
+}
+.patternbox{
+  background:var(--amarillo); border:var(--linea); border-radius:16px;
+  box-shadow:var(--sombra-chica); padding:13px 16px; margin:13px 0;
+}
+.patternbox p{margin:.3rem 0; font-size:.95rem; font-weight:600}
+.patternbox .hl{
+  background:var(--negro); color:var(--amarillo); border-radius:6px;
+  padding:0 6px; font-weight:700;
+}
+
+/* ---------- imagenes del booklet ---------- */
+.shot{
+  border:var(--linea); border-radius:16px; background:#fff;
+  box-shadow:var(--sombra-chica); padding:9px; margin:14px 0; text-align:center;
+  transform:rotate(-.8deg);
+}
+.shot img{max-width:100%; height:auto; display:block; margin:0 auto}
+.shot figcaption{font-size:.78rem; margin-top:7px; font-weight:700; color:var(--gris)}
+
+/* ---------- items ---------- */
+.item{
+  border-left:7px solid var(--turquesa); border-radius:0 12px 12px 0;
+  background:rgba(0,0,0,.028); padding:11px 13px; margin:11px 0;
+}
+.item.done{border-left-color:var(--lima)}
+.item.failed{border-left-color:var(--rojo)}
+.sline{display:flex; gap:11px; align-items:flex-start; flex-wrap:wrap}
+.rn{
+  font-family:var(--titulo); background:var(--naranja); color:var(--negro);
+  border:3px solid var(--negro); border-radius:999px;
+  min-width:28px; text-align:center; font-size:.8rem; padding:1px 7px;
+  box-shadow:2px 2px 0 var(--negro); flex:0 0 auto;
+}
+.stext{flex:1 1 230px; font-size:.97rem}
+.hintword{
+  display:inline-block; background:var(--lima); border:3px solid var(--negro);
+  border-radius:8px; padding:0 7px; margin-left:7px; font-size:.8rem;
+  font-weight:700;
+}
+
+/* ---------- campos ---------- */
+input[type=text]{
+  font-family:var(--cuerpo); font-size:.95rem; font-weight:700; color:var(--negro);
+  background:#fff; border:3px solid var(--negro); border-radius:9px;
+  padding:5px 9px; outline:none; box-shadow:3px 3px 0 rgba(0,0,0,.28);
+}
+input[type=text]:focus{border-color:var(--violeta); box-shadow:3px 3px 0 var(--violeta)}
+input.w-s{width:140px}
+input.w-m{width:225px}
+input.w-l{width:100%; margin-top:7px}
+input.ok{background:#D6F8BE; box-shadow:3px 3px 0 var(--lima)}
+input.no{background:#FFD9DE; box-shadow:3px 3px 0 var(--rojo)}
+select{
+  font-family:var(--cuerpo); font-size:.9rem; font-weight:700; color:var(--negro);
+  background:#fff; border:3px solid var(--negro); border-radius:9px;
+  padding:5px 8px; box-shadow:3px 3px 0 rgba(0,0,0,.28);
+}
+select.ok{background:#D6F8BE; box-shadow:3px 3px 0 var(--lima)}
+select.no{background:#FFD9DE; box-shadow:3px 3px 0 var(--rojo)}
+textarea{
+  font-family:var(--cuerpo); font-size:.95rem; color:var(--negro); width:100%;
+  background:#fff; border:3px solid var(--negro); border-radius:11px;
+  padding:9px; outline:none; resize:vertical; line-height:1.7;
+  box-shadow:var(--sombra-chica);
+}
+textarea:focus{border-color:var(--violeta)}
+
+/* ---------- botones de opcion ---------- */
+.optgroup{display:inline-flex; gap:7px; flex-wrap:wrap; vertical-align:middle}
+.pickbtn{
+  font-size:.88rem; cursor:pointer; font-weight:700;
+  background:var(--crema); color:var(--negro);
+  border:3px solid var(--negro); border-radius:10px;
+  box-shadow:3px 3px 0 var(--negro); padding:4px 12px;
+}
+.pickbtn:hover{background:var(--amarillo)}
+.pickbtn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--negro)}
+.pickbtn.on{background:var(--turquesa)}
+.pickbtn.good{background:var(--lima)}
+.pickbtn.bad{background:var(--rojo); color:var(--crema)}
+.pickbtn[disabled]{cursor:default}
+
+/* ---------- botones ---------- */
+.btnrow{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:20px}
+.btn{
+  font-size:.92rem; text-transform:uppercase; letter-spacing:1px;
+  cursor:pointer; color:var(--negro); background:var(--amarillo);
+  border:var(--linea); border-radius:12px;
+  box-shadow:var(--sombra); padding:9px 18px; display:inline-block;
+  text-decoration:none;
+}
+.btn:hover{background:var(--naranja)}
+.btn:active{transform:translate(3px,3px); box-shadow:3px 3px 0 var(--negro)}
+.btn.ghost{background:var(--crema)}
+.btn.ghost:hover{background:var(--turquesa)}
+.btn[disabled]{background:#DDD; color:#888; cursor:default;
+  box-shadow:var(--sombra-chica); transform:none}
+.scoreline{font-family:var(--titulo); font-size:.95rem; color:var(--uva)}
+
+/* ---------- explicaciones ---------- */
+.exp{
+  border:var(--linea); border-radius:14px; background:#E8FBD8;
+  box-shadow:var(--sombra-chica); padding:12px 14px; margin:12px 0 3px;
+}
+.exp.wrong{background:#FFE4E8}
+.exp p{margin:.3rem 0; font-size:.88rem}
+.exp .sol{font-family:var(--titulo); font-size:.95rem; text-transform:uppercase}
+.exp .lab{
+  display:inline-block; background:var(--negro); color:var(--amarillo);
+  border-radius:7px; padding:1px 8px; margin-right:9px; font-size:.72rem;
+  font-family:var(--titulo); text-transform:uppercase; letter-spacing:1px;
+}
+.exp .lab.tip{background:var(--violeta); color:var(--crema)}
+.explist{margin-top:18px; border-top:4px dashed var(--negro); padding-top:16px}
+.expitem{display:flex; gap:11px; align-items:flex-start; margin-bottom:11px}
+.en{
+  font-family:var(--titulo); background:var(--rosa); color:var(--crema);
+  border:3px solid var(--negro); border-radius:999px;
+  min-width:28px; text-align:center; font-size:.8rem; padding:1px 7px;
+  box-shadow:2px 2px 0 var(--negro); flex:0 0 auto;
+}
+.expitem .exp{flex:1 1 auto; margin:0}
+
+/* ---------- escritura libre (sin correccion) ---------- */
+.freebox{
+  border:var(--linea); border-radius:16px; background:#EDE7FF;
+  box-shadow:var(--sombra-chica); padding:14px 15px; margin:13px 0;
+}
+.freebox .fprompt{margin:0 0 10px; font-size:.95rem; font-weight:600}
+.freebox .fnote{
+  margin:10px 0 0; font-size:.8rem; color:var(--gris); font-weight:600;
+  border-top:3px dashed var(--negro); padding-top:9px;
+}
+.starter{
+  font-family:var(--titulo); background:var(--amarillo);
+  border:3px solid var(--negro); border-radius:7px; padding:0 7px; margin-right:7px;
+}
+.wordcount{font-size:.78rem; color:var(--gris); margin-top:7px; font-weight:700}
+
+/* ---------- autoevaluacion ---------- */
+.selftable{
+  width:100%; border-collapse:separate; border-spacing:0; margin-top:10px;
+  font-size:.9rem; border:var(--linea); border-radius:12px; overflow:hidden;
+  box-shadow:var(--sombra-chica);
+}
+.selftable td{
+  border-bottom:3px solid var(--negro); border-right:3px solid var(--negro);
+  padding:9px 11px; background:var(--papel);
+}
+.selftable tr:last-child td{border-bottom:none}
+.selftable td:last-child{border-right:none}
+.selftable td.pickcell{width:230px}
+
+/* ---------- la tilde de cierre de cada nivel ---------- */
+.finishbox{
+  display:flex; gap:12px; align-items:center; margin-top:18px;
+  border:var(--linea); border-radius:14px; background:var(--lima);
+  box-shadow:var(--sombra-chica); padding:12px 14px;
+}
+.finishbox .tick{font-family:var(--titulo); font-size:1.15rem}
+
+/* ---------- mapa del home ---------- */
+.map{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.zone{
+  display:block; text-decoration:none; color:var(--negro);
+  background:var(--papel);
+  border:6px solid var(--negro); border-radius:20px;
+  box-shadow:9px 9px 0 var(--negro);
+  padding:16px 17px 18px;
+}
+.zone:nth-child(3n+1){transform:rotate(-1deg)}
+.zone:nth-child(3n+2){transform:rotate(.8deg)}
+.zone:nth-child(3n+3){transform:rotate(-.4deg)}
+.zone:hover{box-shadow:13px 13px 0 var(--negro); background:#FFFCEF}
+.zone .znum{
+  display:inline-block; font-family:var(--titulo); font-size:.76rem;
+  letter-spacing:2px; text-transform:uppercase; color:var(--crema);
+  background:var(--negro); border-radius:999px; padding:3px 13px;
+  transform:rotate(-2deg); margin-bottom:11px;
+}
+.zone .zt{
+  font-size:1.18rem; text-transform:uppercase; line-height:1.05;
+  margin-bottom:10px; color:var(--uva);
+}
+.zone .zd{font-size:.87rem; margin:0; font-weight:600}
+.zone:nth-child(1) .znum{background:var(--rosa)}
+.zone:nth-child(2) .znum{background:var(--turquesa); color:var(--negro)}
+.zone:nth-child(3) .znum{background:var(--naranja); color:var(--negro)}
+.zone:nth-child(4) .znum{background:var(--violeta)}
+.zone:nth-child(5) .znum{background:var(--lima); color:var(--negro)}
+.zone:nth-child(6) .znum{background:var(--azul)}
+.zone:nth-child(7) .znum{background:var(--rojo)}
+.zone.arcade{background:var(--amarillo)}
+.zone.arcade .znum{background:var(--rosa)}
+
+/* el cartel del home late, como un bumper */
+.press{
+  text-align:center; margin:24px 0 2px;
+  font-family:var(--titulo); font-size:clamp(1.1rem,3.6vw,1.6rem);
+  text-transform:uppercase; letter-spacing:2px;
+  animation:bounce 1.15s ease-in-out infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0) rotate(-1.5deg)}
+  50%{transform:translateY(-9px) rotate(1.5deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .press{animation:none}
+}
+
+/* ---------- juegos ---------- */
+.gamecard{margin-bottom:30px}
+.gmeta{
+  display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 14px;
+  font-family:var(--titulo); font-size:.82rem; text-transform:uppercase;
+}
+.gmeta span{
+  background:var(--turquesa); border:3px solid var(--negro); border-radius:999px;
+  padding:2px 12px; box-shadow:2px 2px 0 var(--negro);
+}
+.sentence{font-size:1.05rem; line-height:2.3; margin:12px 0}
+.word{
+  display:inline-block; cursor:pointer; font-weight:700;
+  background:var(--crema); border:3px solid var(--negro); border-radius:9px;
+  box-shadow:3px 3px 0 var(--negro); padding:3px 9px; margin:3px 4px;
+}
+.word:hover{background:var(--amarillo)}
+.word.bad{background:var(--rojo); color:var(--crema)}
+.word.good{background:var(--lima)}
+.word.dead{cursor:default}
+.dots{display:flex; gap:6px; margin:11px 0}
+.dot{
+  width:16px; height:16px; background:var(--papel);
+  border:3px solid var(--negro); border-radius:50%;
+}
+.dot.y{background:var(--lima)} .dot.n{background:var(--rojo)}
+.dot.now{border-color:var(--violeta); transform:scale(1.2)}
+.gq{font-size:1.02rem; margin:8px 0 12px; font-weight:600}
+.opts{display:flex; gap:10px; flex-wrap:wrap}
+.opt{
+  font-size:.95rem; cursor:pointer; font-weight:700; color:var(--negro);
+  background:var(--crema); border:var(--linea); border-radius:11px;
+  box-shadow:var(--sombra-chica); padding:6px 15px;
+}
+.opt:hover{background:var(--amarillo)}
+.opt:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--negro)}
+.opt.good{background:var(--lima)} .opt.bad{background:var(--rojo); color:var(--crema)}
+.opt[disabled]{cursor:default}
+.fixline{
+  font-family:var(--titulo); font-size:.9rem; margin:11px 0 0; color:var(--uva);
+}
+.keyhint{font-size:.83rem; margin:9px 0 0; color:var(--gris); font-weight:600}
+.final{text-align:center; padding:16px 0}
+.final .big{
+  font-family:var(--titulo); font-size:3rem; line-height:1; margin:10px 0;
+  color:var(--rosa); -webkit-text-stroke:3px var(--negro); paint-order:stroke fill;
+}
+.final .msg{font-size:.98rem; font-weight:700}
+.qbox{
+  border:var(--linea); border-radius:14px; background:var(--crema);
+  box-shadow:var(--sombra-chica); padding:14px; margin-top:14px;
+}
+.qbox.hidden{display:none}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:290px; margin:12px 0}
+.sq{
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  background:var(--crema); border:var(--linea); border-radius:12px;
+  box-shadow:var(--sombra-chica); cursor:pointer;
+  font-family:var(--titulo); font-size:2.1rem;
+}
+.sq.me{background:var(--turquesa)}
+.sq.cpu{background:var(--rosa); color:var(--crema)}
+.sq.win{background:var(--amarillo); box-shadow:0 0 0 4px var(--violeta), var(--sombra-chica)}
+.clock{
+  font-family:var(--titulo); font-size:2.3rem; color:var(--lima);
+  border:var(--linea); border-radius:14px; background:var(--negro);
+  display:inline-block; padding:3px 18px; min-width:98px; text-align:center;
+}
+.clock.low{color:var(--rojo)}
+.bartrack{
+  height:20px; background:var(--papel); border:var(--linea); border-radius:999px;
+  margin:11px 0; overflow:hidden;
+}
+.barfill{height:100%; background:var(--lima); width:100%}
+.wrow{display:flex; gap:7px; margin-bottom:7px}
+.tile{
+  width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+  border:3px solid var(--negro); border-radius:9px; background:var(--papel);
+  font-family:var(--titulo); font-size:1.15rem; box-shadow:2px 2px 0 var(--negro);
+}
+.tile.hit{background:var(--lima)}
+.tile.near{background:var(--amarillo)}
+.tile.miss{background:#CFCFCF}
+.flash{font-size:.86rem; margin:10px 0 0; font-weight:700; color:#2B7A0B}
+.flash.no{color:var(--rojo)}
+.tokens{display:flex; gap:9px; flex-wrap:wrap; margin:12px 0}
+.token{
+  font-size:.95rem; cursor:pointer; font-weight:700; color:var(--negro);
+  background:var(--crema); border:3px solid var(--negro); border-radius:10px;
+  box-shadow:3px 3px 0 var(--negro); padding:5px 12px;
+}
+.token:hover{background:var(--amarillo)}
+.token.used{background:#D5D5D5; color:#7A7A7A; cursor:default;
+  box-shadow:none; transform:translate(3px,3px)}
+.builtline{
+  border:4px dashed var(--negro); border-radius:14px; background:#fff;
+  min-height:52px; padding:11px 13px; margin:10px 0;
+  font-size:1.02rem; font-weight:700;
+}
+.seals{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 0}
+.seal{
+  font-family:var(--titulo); font-size:.78rem; text-transform:uppercase;
+  border:3px solid var(--negro); border-radius:999px; background:var(--papel);
+  color:var(--gris); padding:4px 13px; box-shadow:2px 2px 0 var(--negro);
+}
+.seal.won{background:var(--amarillo); color:var(--negro); transform:rotate(-2deg)}
+
+/* ---------- navegacion y pie ---------- */
+.nav{display:flex; gap:12px; flex-wrap:wrap; margin:8px 0 26px}
+footer.cr{
+  margin-top:34px; padding:18px 0 26px; text-align:center;
+  color:var(--crema); font-size:.84rem; font-weight:700;
+  border-top:5px solid var(--negro);
+  text-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+@media (max-width:560px){
+  .hero{padding:18px 16px 20px; border-radius:20px}
+  .card{padding:16px 14px 18px; border-radius:18px}
+  /* Ojo: .card:nth-of-type() le gana a .card a secas, y el media query no
+     suma especificidad. Para desactivar la rotacion en celular hay que
+     repetir los mismos selectores, no alcanza con la clase sola. */
+  .hero,
+  .card:nth-of-type(odd), .card:nth-of-type(even),
+  .zone:nth-child(3n+1), .zone:nth-child(3n+2), .zone:nth-child(3n+3),
+  .shot, .card .tag, .hero .tag, .zone .znum, .icon, .seal.won{transform:none}
+  input.w-s{width:108px}
+  input.w-m{width:160px}
+  .sticker{-webkit-text-stroke:2px var(--negro); text-shadow:3px 3px 0 var(--negro)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<span class="tag" id="heroTag"></span>
+<h1 class="sticker" id="heroTitle"></h1>
+<p class="goal" id="heroGoal"></p>
+</div>
+<div class="checker"></div>
+<div class="hud">
+<span class="hudlab" id="hudLab"></span>
+<div class="segbar" id="hudBar"></div>
+<span class="hudscore" id="hudScore"></span>
+</div>
+<div class="nav"><a class="btn ghost" href="index.html">World map</a><a class="btn ghost" href="level-6-my-week-and-the-clock.html">Level 6</a><a class="btn ghost" href="arcade.html">The Arcade</a></div>
+<div id="parts"></div>
+<div class="nav"><a class="btn ghost" href="index.html">World map</a><a class="btn ghost" href="level-6-my-week-and-the-clock.html">Level 6</a><a class="btn ghost" href="arcade.html">The Arcade</a></div>
+<script id="assets-block">
+var IMAGES = {};
+</script>
+<script id="data-block">
+var DATA = {
+ "meta": {
+  "tag": "English 1  \u00b7  Level 7",
+  "name": "The Past and Comparisons",
+  "title": "English 1: Get ready! - Level 7: The Past and Comparisons",
+  "goal": "Compare two things and talk about what happened in the past."
+ },
+ "parts": [
+  {
+   "key": "a",
+   "tag": "Part A",
+   "name": "Comparatives",
+   "skin": "A",
+   "blocks": [
+    {
+     "type": "pattern",
+     "icon": "\ud83d\udc40",
+     "title": "1. Look at the Pattern",
+     "lines": [
+      "Add [[-er]]: The cow is fatt[[er]] than the horse.",
+      "Tall \u2192 [[taller]].  Fast \u2192 [[faster]].  Short \u2192 [[shorter]]."
+     ]
+    },
+    {
+     "type": "gap",
+     "icon": "\ud83e\udde9",
+     "title": "2. Complete with the -er Form",
+     "items": [
+      {
+       "n": 1,
+       "text": "A koala is {1} (slow) than a dolphin.",
+       "wide": true,
+       "answers": [
+        [
+         "slower"
+        ]
+       ],
+       "solution": "slower",
+       "why": "slow plus -er is slower.",
+       "tip": "Add -er to the word in brackets, and keep than after it."
+      },
+      {
+       "n": 2,
+       "text": "My pencil is {1} (long) than my eraser.",
+       "wide": true,
+       "answers": [
+        [
+         "longer"
+        ]
+       ],
+       "solution": "longer",
+       "why": "long plus -er is longer.",
+       "tip": "The -er form always comes before than."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "icon": "\ud83d\udc46",
+     "title": "3. Choose the Correct Comparison",
+     "items": [
+      {
+       "n": 1,
+       "text": "A flamingo's legs are {1} than a dog's legs.",
+       "options": [
+        "shorter",
+        "longer"
+       ],
+       "correct": 1,
+       "why": "A flamingo has very long legs, longer than a dog's legs.",
+       "tip": "Picture the two animals side by side before you choose."
+      }
+     ]
+    },
+    {
+     "type": "free",
+     "icon": "\u270f\ufe0f",
+     "title": "4. Your Turn",
+     "prompt": "Compare two things on your desk (example: The pen is longer than the eraser).",
+     "rows": 5
+    }
+   ]
+  },
+  {
+   "key": "b",
+   "tag": "Part B",
+   "name": "Past of \u201cTo Be\u201d",
+   "skin": "B",
+   "blocks": [
+    {
+     "type": "pattern",
+     "icon": "\ud83d\udc40",
+     "title": "1. Look at the Pattern",
+     "lines": [
+      "I [[was]] at home.  You [[were]] at school.",
+      "[[Was]] she happy?  Yes, she [[was]]. / No, she [[wasn't]]."
+     ]
+    },
+    {
+     "type": "choice",
+     "icon": "\u2b55",
+     "title": "2. Circle Was or Were",
+     "items": [
+      {
+       "n": 1,
+       "text": "I {1} at home yesterday.",
+       "options": [
+        "was",
+        "were"
+       ],
+       "correct": 0,
+       "why": "I takes was in the past.",
+       "tip": "I was, like he was and she was."
+      },
+      {
+       "n": 2,
+       "text": "They {1} at school.",
+       "options": [
+        "was",
+        "were"
+       ],
+       "correct": 1,
+       "why": "They is more than one, so it takes were.",
+       "tip": "we, you and they all take were."
+      }
+     ]
+    },
+    {
+     "type": "match",
+     "icon": "\u2194\ufe0f",
+     "title": "3. Match the Question to the Answer",
+     "leftHead": "Question",
+     "endings": [
+      {
+       "letter": "a",
+       "text": "Yes, she was."
+      },
+      {
+       "letter": "b",
+       "text": "No, I wasn't."
+      }
+     ],
+     "items": [
+      {
+       "n": 1,
+       "text": "Were you at home?",
+       "letter": "b",
+       "why": "The question asks about you, so the answer is about I: No, I wasn't.",
+       "tip": "Were you...? is answered with I was or I wasn't."
+      },
+      {
+       "n": 2,
+       "text": "Was she happy?",
+       "letter": "a",
+       "why": "The question is about she, so the answer keeps she: Yes, she was.",
+       "tip": "Keep the same person in the short answer."
+      }
+     ]
+    },
+    {
+     "type": "free",
+     "icon": "\u270f\ufe0f",
+     "title": "4. Your Turn",
+     "prompt": "Write where you were yesterday at eight o'clock.",
+     "starter": "I was",
+     "rows": 5
+    }
+   ]
+  },
+  {
+   "key": "c",
+   "tag": "Part C",
+   "name": "Past Simple (-ed)",
+   "skin": "C",
+   "blocks": [
+    {
+     "type": "pattern",
+     "icon": "\ud83d\udc40",
+     "title": "1. Look at the Pattern",
+     "lines": [
+      "Add [[-ed]]: play \u2192 play[[ed]].  watch \u2192 watch[[ed]].  cook \u2192 cook[[ed]]."
+     ]
+    },
+    {
+     "type": "gap",
+     "icon": "\ud83e\udde9",
+     "title": "2. Complete the Story with -ed Verbs",
+     "sub": "Yesterday I (play) ____ with my friends. Then I (watch) ____ a movie. After that, I (cook) ____ dinner with my mom.",
+     "items": [
+      {
+       "n": 1,
+       "text": "Yesterday I (play) {1} with my friends.",
+       "wide": true,
+       "answers": [
+        [
+         "played"
+        ]
+       ],
+       "solution": "played",
+       "why": "play plus -ed is played.",
+       "tip": "The word Yesterday tells you the sentence is in the past."
+      },
+      {
+       "n": 2,
+       "text": "Then I (watch) {1} a movie.",
+       "wide": true,
+       "answers": [
+        [
+         "watched"
+        ]
+       ],
+       "solution": "watched",
+       "why": "watch plus -ed is watched.",
+       "tip": "Just add -ed: no other change."
+      },
+      {
+       "n": 3,
+       "text": "After that, I (cook) {1} dinner with my mom.",
+       "wide": true,
+       "answers": [
+        [
+         "cooked"
+        ]
+       ],
+       "solution": "cooked",
+       "why": "cook plus -ed is cooked.",
+       "tip": "cook, cooked: the same three verbs as the pattern above."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "icon": "\ud83d\udc46",
+     "title": "3. Choose the Correct Past Form",
+     "items": [
+      {
+       "n": 1,
+       "text": "Yesterday I {1} football.",
+       "options": [
+        "play",
+        "played",
+        "plays"
+       ],
+       "correct": 1,
+       "why": "Yesterday means the past, and the past of play is played.",
+       "tip": "play is now, played is yesterday."
+      }
+     ]
+    },
+    {
+     "type": "free",
+     "icon": "\u270f\ufe0f",
+     "title": "4. Your Turn",
+     "prompt": "Write two things you did yesterday, using -ed verbs.",
+     "rows": 3
+    }
+   ]
+  },
+  {
+   "key": "r",
+   "tag": "Reading",
+   "name": "Read and Answer",
+   "skin": "R",
+   "blocks": [
+    {
+     "type": "pattern",
+     "icon": "\ud83d\udcd6",
+     "title": "1. Read and Answer",
+     "lines": [
+      "\u201cYesterday I was at home. I played with my sister. My sister is taller than me, but I am faster than her. We watched a movie and then we cooked dinner together.\u201d"
+     ]
+    },
+    {
+     "type": "tf",
+     "title": "Circle True or False:",
+     "items": [
+      {
+       "n": 1,
+       "text": "The writer was at school yesterday.",
+       "correct": false,
+       "why": "The text says Yesterday I was at home, not at school.",
+       "tip": "Read the place word: home and school are not the same."
+      },
+      {
+       "n": 2,
+       "text": "The sister is taller.",
+       "correct": true,
+       "why": "The text says My sister is taller than me.",
+       "tip": "taller than me tells you who is taller."
+      },
+      {
+       "n": 3,
+       "text": "They cooked dinner together.",
+       "correct": true,
+       "why": "The text says we cooked dinner together.",
+       "tip": "cooked is the -ed past of cook."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x",
+   "tag": "Challenge",
+   "name": "Put It All Together",
+   "skin": "X",
+   "blocks": [
+    {
+     "type": "free",
+     "icon": "\u270f\ufe0f",
+     "title": "1. Put It All Together",
+     "prompt": "Write what you did yesterday, using at least one comparative and two -ed verbs.",
+     "rows": 6
+    },
+    {
+     "type": "self",
+     "title": "How did I do?",
+     "rows": [
+      "I can compare two things (-er).",
+      "I can use \u201cwas / were\u201d.",
+      "I can use -ed verbs in the past."
+     ]
+    },
+    {
+     "type": "finish",
+     "text": "I finished Module 7"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script id="engine-block">
+(function(){
+"use strict";
+
+/* ===========================================================
+   MOTOR DE ENGLISH 1: GET READY!
+   Este bloque NO sabe nada del contenido: todo sale de DATA, que
+   vive en el bloque de arriba y se puede correr solo en Node.
+   =========================================================== */
+
+/* El DOM guarda SOLO un indice numerico. Serializar JSON en un
+   data-* se rompe con los apostrofes ("hasn't", "I'm"). */
+var REG = [];
+
+/* ===========================================================
+   AZAR
+   shuffle: Fisher-Yates, el de toda la vida.
+   arrange: EL UNICO lugar donde se decide en que orden salen las
+   opciones de cualquier ejercicio o juego. Todo lo que muestre
+   opciones pasa por aca, y el verificador de azar mide esta misma
+   funcion. Devuelve una copia: los datos quedan intactos.
+   =========================================================== */
+function shuffle(a){
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function arrange(options, correct){
+  var idx = [], i;
+  for(i = 0; i < options.length; i++) idx.push(i);
+  shuffle(idx);
+  var opts = [], nuevo = -1;
+  for(i = 0; i < idx.length; i++){
+    opts.push(options[idx[i]]);
+    if(idx[i] === correct) nuevo = i;
+  }
+  return { options: opts, correct: nuevo };
+}
+
+/* ===========================================================
+   COMPARACION DE RESPUESTAS
+   normalize: minusculas, comillas curvas y el acento agudo pasan a
+   apostrofo recto, saca acentos por NFD y puntuacion, conserva el
+   apostrofo. loose: ademas saca el apostrofo, asi "dont" o "hasnt"
+   pasan como tipeo. A esta edad la falta del apostrofo es un error de
+   tecleo, no de gramatica.
+   =========================================================== */
+function normalize(s){
+  return String(s).toLowerCase()
+    .replace(/[\u2018\u2019\u02bc\u00b4\u0060]/g, "'")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function loose(s){ return normalize(s).replace(/'/g, ""); }
+function matches(given, list){
+  var g = normalize(given);
+  if(g === "") return false;
+  var gl = loose(given);
+  for(var i = 0; i < list.length; i++){
+    if(normalize(list[i]) === g) return true;
+    if(loose(list[i]) === gl) return true;
+  }
+  return false;
+}
+
+/* ===========================================================
+   HELPERS DE DOM
+   =========================================================== */
+function el(tag, cls, txt){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+function mkBtn(cls, text){
+  var b = el("button", cls, text);
+  b.type = "button";
+  return b;
+}
+function mkInput(cls, ph){
+  var i = document.createElement("input");
+  i.type = "text";
+  if(cls) i.className = cls;
+  i.setAttribute("autocomplete", "off");
+  i.setAttribute("autocapitalize", "off");
+  i.setAttribute("spellcheck", "false");
+  if(ph) i.setAttribute("placeholder", ph);
+  return i;
+}
+/* Corta un texto por los marcadores {1}, {2}... Los indices impares
+   del array que vuelve son el numero del hueco. */
+function splitMarks(text){ return String(text).split(/\{(\d+)\}/); }
+
+/* Caja Why + Hero tip. Se muestra SIEMPRE, este bien o mal. */
+function explainBox(ok, answerText, why, tip){
+  var box = el("div", "exp " + (ok ? "right" : "wrong"));
+  if(answerText){
+    var p0 = el("p");
+    p0.appendChild(el("span", "sol", "Answer: " + answerText));
+    box.appendChild(p0);
+  }
+  var p1 = el("p");
+  p1.appendChild(el("b", "lab", "Why"));
+  p1.appendChild(document.createTextNode(why));
+  box.appendChild(p1);
+  var p2 = el("p");
+  p2.appendChild(el("b", "lab tip", "Hero tip"));
+  p2.appendChild(document.createTextNode(tip));
+  box.appendChild(p2);
+  return box;
+}
+
+/* ===========================================================
+   CABECERA
+   =========================================================== */
+document.title = DATA.meta.title;
+document.getElementById("heroTag").textContent = DATA.meta.tag;
+document.getElementById("heroTitle").textContent = DATA.meta.name;
+document.getElementById("heroGoal").textContent = DATA.meta.goal;
+
+/* ===========================================================
+   HUD: barra segmentada, un segmento por parte que se corrige
+   =========================================================== */
+var hudBar = document.getElementById("hudBar");
+var hudScore = document.getElementById("hudScore");
+document.getElementById("hudLab").textContent = "Progress";
+var segs = {}, ORDER = [];
+
+/* ===========================================================
+   BLOQUES
+   Cada parte es una tarjeta; adentro van bloques de distinto tipo.
+   Los que se corrigen dejan "entries" en la parte.
+     vocab / pattern / image / say   -> solo se miran
+     gap    -> hueco corto dentro de una oracion
+     choice -> botones de opcion (a/b/c, o dos palabras para elegir)
+     tf     -> True / False
+     match  -> elegir la letra que corresponde
+     order  -> armar la oracion tocando las palabras
+     free   -> escritura libre, NO se corrige
+     self   -> autoevaluacion, NO se corrige
+   =========================================================== */
+var partsHost = document.getElementById("parts");
+var PT = {};
+
+function blockTitle(host, b){
+  if(!b.title) return;
+  var h = el("h3");
+  if(b.icon){
+    var ic = el("span", "icon", b.icon);
+    ic.setAttribute("aria-hidden", "true");
+    h.appendChild(ic);
+  }
+  /* "3. Complete the Dialogue" -> el 3 va en su pastilla y el resto al lado */
+  var m = /^(\d+)\.\s*([\s\S]*)$/.exec(b.title);
+  if(m){
+    h.appendChild(el("span", "num", m[1]));
+    h.appendChild(document.createTextNode(m[2]));
+  }else{
+    h.appendChild(document.createTextNode(b.title));
+  }
+  host.appendChild(h);
+  if(b.sub) host.appendChild(el("p", "sub", b.sub));
+}
+
+/* ---------- solo para mirar ---------- */
+function renderVocab(host, b){
+  var t = el("table", "booktable"), i, j;
+  if(b.head){
+    var tr = el("tr");
+    for(i = 0; i < b.head.length; i++) tr.appendChild(el("th", null, b.head[i]));
+    t.appendChild(tr);
+  }
+  for(i = 0; i < b.rows.length; i++){
+    var r = el("tr");
+    for(j = 0; j < b.rows[i].length; j++) r.appendChild(el("td", null, b.rows[i][j]));
+    t.appendChild(r);
+  }
+  host.appendChild(t);
+}
+function renderPattern(host, b){
+  var box = el("div", "patternbox");
+  for(var i = 0; i < b.lines.length; i++){
+    var p = el("p");
+    var parts = String(b.lines[i]).split(/\[\[(.*?)\]\]/);
+    for(var k = 0; k < parts.length; k++){
+      if(k % 2 === 0){ if(parts[k]) p.appendChild(document.createTextNode(parts[k])); }
+      else p.appendChild(el("span", "hl", parts[k]));
+    }
+    box.appendChild(p);
+  }
+  host.appendChild(box);
+}
+function renderImage(host, b){
+  var fig = el("figure", "shot");
+  var img = document.createElement("img");
+  img.src = IMAGES[b.src];
+  img.alt = b.alt;
+  fig.appendChild(img);
+  if(b.caption) fig.appendChild(el("figcaption", null, b.caption));
+  host.appendChild(fig);
+}
+
+/* ---------- gap ---------- */
+function renderGap(st, host, b){
+  for(var i = 0; i < b.items.length; i++){
+    var d = b.items[i];
+    var id = REG.push({ data: d }) - 1;
+    var item = el("div", "item");
+    item.setAttribute("data-id", String(id));
+    var line = el("div", "sline");
+    line.appendChild(el("span", "rn", String(d.n)));
+    var txt = el("span", "stext");
+    var parts = splitMarks(d.text);
+    var fields = [];
+    for(var k = 0; k < parts.length; k++){
+      if(k % 2 === 0){
+        if(parts[k]) txt.appendChild(document.createTextNode(parts[k]));
+      }else{
+        var w = parseInt(parts[k], 10) - 1;
+        var inp = mkInput(d.wide ? "w-m" : "w-s");
+        txt.appendChild(inp);
+        fields.push({ el: inp, answers: d.answers[w] });
+      }
+    }
+    if(d.hint) txt.appendChild(el("span", "hintword", d.hint));
+    line.appendChild(txt);
+    item.appendChild(line);
+    host.appendChild(item);
+    st.entries.push({ kind: "input", inputs: fields, data: d, exp: item, item: item });
+  }
+}
+
+/* ---------- choice ---------- */
+function renderChoice(st, host, b){
+  for(var i = 0; i < b.items.length; i++){
+    var d = b.items[i];
+    /* El orden se sortea en CADA carga de pagina, sin excepcion. */
+    var a = arrange(d.options, d.correct);
+    var id = REG.push({ data: d, view: a }) - 1;
+    var item = el("div", "item");
+    item.setAttribute("data-id", String(id));
+    var line = el("div", "sline");
+    line.appendChild(el("span", "rn", String(d.n)));
+    var txt = el("span", "stext");
+    var parts = splitMarks(d.text);
+    var group = null, btns = [];
+    for(var k = 0; k < parts.length; k++){
+      if(k % 2 === 0){
+        if(parts[k]) txt.appendChild(document.createTextNode(parts[k]));
+      }else{
+        group = el("span", "optgroup");
+        group.setAttribute("data-sel", "-1");
+        for(var j = 0; j < a.options.length; j++){
+          var bt = el("button", "pickbtn", a.options[j]);
+          bt.type = "button";
+          bt.setAttribute("data-opt", String(j));
+          bt.addEventListener("click", onPick);
+          group.appendChild(bt);
+          btns.push(bt);
+        }
+        txt.appendChild(group);
+      }
+    }
+    line.appendChild(txt);
+    item.appendChild(line);
+    host.appendChild(item);
+    st.entries.push({ kind: "pick", group: group, btns: btns, data: d, view: a, exp: item, item: item });
+  }
+}
+function onPick(ev){
+  var b = ev.currentTarget, g = b.parentNode, i;
+  var kids = g.querySelectorAll(".pickbtn");
+  for(i = 0; i < kids.length; i++) kids[i].classList.remove("on");
+  b.classList.add("on");
+  g.setAttribute("data-sel", b.getAttribute("data-opt"));
+}
+
+/* ---------- True / False ----------
+   Tambien se barajan: si "True" estuviera siempre primero, el chico
+   aprende el lugar del boton. */
+function renderTF(st, host, b){
+  var items = [];
+  for(var i = 0; i < b.items.length; i++){
+    var d = b.items[i];
+    items.push({ n: d.n, text: d.text + " {1}", options: ["True", "False"],
+                 correct: d.correct ? 0 : 1, why: d.why, tip: d.tip });
+  }
+  renderChoice(st, host, { items: items });
+}
+
+/* ---------- match ---------- */
+function renderMatch(st, host, b){
+  var i, j;
+  var lista = el("table", "booktable");
+  var hr = el("tr");
+  hr.appendChild(el("th", null, b.leftHead));
+  hr.appendChild(el("th", null, "Your answer"));
+  lista.appendChild(hr);
+  for(i = 0; i < b.items.length; i++){
+    var d = b.items[i];
+    /* cada fila sortea el orden de su propio desplegable */
+    var correcta = -1;
+    for(j = 0; j < b.endings.length; j++) if(b.endings[j].letter === d.letter) correcta = j;
+    var a = arrange(b.endings, correcta);
+    var id = REG.push({ data: d, view: a }) - 1;
+    var tr = el("tr");
+    tr.setAttribute("data-id", String(id));
+    var c1 = el("td");
+    c1.appendChild(el("span", "rn", String(d.n)));
+    c1.appendChild(document.createTextNode(" " + d.text));
+    tr.appendChild(c1);
+    var c2 = el("td");
+    var sel = document.createElement("select");
+    var op0 = document.createElement("option");
+    op0.value = ""; op0.textContent = "choose...";
+    sel.appendChild(op0);
+    for(j = 0; j < a.options.length; j++){
+      var op = document.createElement("option");
+      op.value = a.options[j].letter;
+      op.textContent = a.options[j].letter + ")  " + a.options[j].text;
+      sel.appendChild(op);
+    }
+    c2.appendChild(sel);
+    tr.appendChild(c2);
+    lista.appendChild(tr);
+    st.entries.push({ kind: "match", select: sel, data: d, view: a, exp: null, item: tr });
+  }
+  host.appendChild(lista);
+  var panel = el("div", "explist");
+  panel.hidden = true;
+  host.appendChild(panel);
+  st.panels.push(panel);
+  for(i = st.entries.length - b.items.length; i < st.entries.length; i++) st.entries[i].panel = panel;
+}
+
+/* ---------- order: armar la oracion tocando las palabras ---------- */
+function renderOrder(st, host, b){
+  for(var i = 0; i < b.items.length; i++){
+    (function(d){
+      var id = REG.push({ data: d }) - 1;
+      var item = el("div", "item");
+      item.setAttribute("data-id", String(id));
+      var line = el("div", "sline");
+      line.appendChild(el("span", "rn", String(d.n)));
+      line.appendChild(el("span", "stext", d.prompt));
+      item.appendChild(line);
+      var built = el("div", "builtline");
+      var bank = el("div", "tokens");
+      var chosen = [];
+      /* las palabras salen desordenadas en cada carga */
+      var words = shuffle(d.words.slice());
+      function repaint(){
+        clear(built);
+        if(!chosen.length){
+          built.appendChild(el("span", "keyhint", "Tap the words in the right order."));
+        }else{
+          built.appendChild(document.createTextNode(chosen.map(function(c){ return c.w; }).join(" ")));
+        }
+      }
+      for(var j = 0; j < words.length; j++){
+        (function(w){
+          var t = el("button", "token", w);
+          t.type = "button";
+          t.addEventListener("click", function(){
+            if(t.classList.contains("used")){
+              for(var z = 0; z < chosen.length; z++){
+                if(chosen[z].node === t){ chosen.splice(z, 1); break; }
+              }
+              t.classList.remove("used");
+            }else{
+              chosen.push({ w: w, node: t });
+              t.classList.add("used");
+            }
+            repaint();
+          });
+          bank.appendChild(t);
+        })(words[j]);
+      }
+      repaint();
+      item.appendChild(built);
+      item.appendChild(bank);
+      item.appendChild(el("p", "keyhint", "Tap a word again to take it out."));
+      host.appendChild(item);
+      st.entries.push({ kind: "order", get: function(){ return chosen.map(function(c){ return c.w; }).join(" "); },
+                        data: d, exp: item, item: item });
+    })(b.items[i]);
+  }
+}
+
+/* ---------- free: escritura libre, SIN correccion automatica ----------
+   No hay una sola respuesta posible, asi que no se inventa un chequeo.
+   Lo unico que hace la pagina es guardar lo escrito mientras dure la
+   pantalla y contar las palabras. */
+function renderFree(st, host, b){
+  var box = el("div", "freebox");
+  box.appendChild(el("p", "fprompt", b.prompt));
+  var ta = document.createElement("textarea");
+  ta.rows = b.rows || 3;
+  ta.setAttribute("spellcheck", "false");
+  if(b.starter){
+    /* Un arranque de una sola linea se muestra ademas como pista arriba.
+       Si el booklet da varios renglones rotulados, van directo en el cuadro. */
+    if(b.starter.indexOf(String.fromCharCode(10)) < 0){
+      var sline = el("p");
+      sline.appendChild(el("span", "starter", b.starter));
+      sline.appendChild(document.createTextNode("..."));
+      box.appendChild(sline);
+      ta.value = b.starter + " ";
+    }else{
+      ta.value = b.starter;
+    }
+  }
+  box.appendChild(ta);
+  var wc = el("p", "wordcount", "0 words");
+  ta.addEventListener("input", function(){
+    var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    wc.textContent = n + (n === 1 ? " word" : " words");
+  });
+  box.appendChild(wc);
+  box.appendChild(el("p", "fnote", b.note ||
+    "This one is yours. There is no single right answer, so the machine does not mark it: your teacher reads it."));
+  host.appendChild(box);
+}
+
+/* ---------- finish: la tilde con la que el booklet cierra cada modulo ----------
+   La marca el alumno. No se corrige nada. */
+function renderFinish(st, host, b){
+  var box = el("div", "finishbox");
+  var bt = el("button", "pickbtn", b.text);
+  bt.type = "button";
+  bt.setAttribute("aria-pressed", "false");
+  var tick = el("span", "tick", "[ ]");
+  box.appendChild(tick);
+  box.appendChild(bt);
+  bt.addEventListener("click", function(){
+    var on = bt.classList.toggle("on");
+    bt.setAttribute("aria-pressed", on ? "true" : "false");
+    tick.textContent = on ? "[x]" : "[ ]";
+  });
+  host.appendChild(box);
+}
+
+/* ---------- self: autoevaluacion, tampoco se corrige ---------- */
+function renderSelf(st, host, b){
+  var t = el("table", "selftable");
+  var hr = el("tr");
+  hr.appendChild(el("td", null, "I can..."));
+  hr.appendChild(el("td", "pickcell", "Circle one:  Great / OK / Not yet"));
+  t.appendChild(hr);
+  for(var i = 0; i < b.rows.length; i++){
+    (function(texto){
+      var tr = el("tr");
+      tr.appendChild(el("td", null, texto));
+      var cell = el("td", "pickcell");
+      var g = el("span", "optgroup");
+      var labels = ["Great", "OK", "Not yet"];
+      for(var j = 0; j < labels.length; j++){
+        (function(lab){
+          var bt = el("button", "pickbtn", lab);
+          bt.type = "button";
+          bt.addEventListener("click", function(){
+            var all = g.querySelectorAll(".pickbtn");
+            for(var k = 0; k < all.length; k++) all[k].classList.remove("on");
+            bt.classList.add("on");
+          });
+          g.appendChild(bt);
+        })(labels[j]);
+      }
+      cell.appendChild(g);
+      tr.appendChild(cell);
+      t.appendChild(tr);
+    })(b.rows[i]);
+  }
+  host.appendChild(t);
+  host.appendChild(el("p", "fnote",
+    "Nobody marks this one. It is your own honest answer."));
+}
+
+/* ===========================================================
+   ARMADO DE LAS PARTES
+   =========================================================== */
+var LETTERS = ["A", "B", "C", "D", "E"];
+function buildParts(){
+  for(var i = 0; i < DATA.parts.length; i++){
+    var p = DATA.parts[i];
+    var sec = el("section", "card part" + (p.skin || "A"));
+    sec.appendChild(el("span", "tag", p.tag));
+    sec.appendChild(el("h2", null, p.name));
+    if(p.sub) sec.appendChild(el("p", "sub", p.sub));
+    var body = el("div", "pbody");
+    sec.appendChild(body);
+    partsHost.appendChild(sec);
+    PT[p.key] = { data: p, body: body, sec: sec, entries: [], panels: [], got: 0, total: 0 };
+    renderPart(p.key);
+    addControls(p.key);
+  }
+}
+
+function renderPart(key){
+  var st = PT[key], p = st.data, i;
+  clear(st.body);
+  st.entries = [];
+  st.panels = [];
+  for(i = 0; i < p.blocks.length; i++){
+    var b = p.blocks[i];
+    blockTitle(st.body, b);
+    if(b.type === "vocab")   renderVocab(st.body, b);
+    if(b.type === "pattern") renderPattern(st.body, b);
+    if(b.type === "image")   renderImage(st.body, b);
+    if(b.type === "say")     st.body.appendChild(el("p", "sub", b.text));
+    if(b.type === "gap")     renderGap(st, st.body, b);
+    if(b.type === "choice")  renderChoice(st, st.body, b);
+    if(b.type === "tf")      renderTF(st, st.body, b);
+    if(b.type === "match")   renderMatch(st, st.body, b);
+    if(b.type === "order")   renderOrder(st, st.body, b);
+    if(b.type === "free")    renderFree(st, st.body, b);
+    if(b.type === "self")    renderSelf(st, st.body, b);
+    if(b.type === "finish")  renderFinish(st, st.body, b);
+  }
+  if(st.score) st.score.textContent = "";
+}
+
+/* La fila de botones y el segmento del HUD se crean UNA sola vez, cuando la
+   parte se arma. resetPart vuelve a dibujar el cuerpo, no los botones. */
+function addControls(key){
+  var st = PT[key];
+  if(!st.entries.length) return;
+  var row = el("div", "btnrow");
+  var checkBtn = mkBtn("btn", "Check");
+  var resetBtn = mkBtn("btn ghost", "Try again");
+  var score = el("span", "scoreline", "");
+  row.appendChild(checkBtn); row.appendChild(resetBtn); row.appendChild(score);
+  st.sec.appendChild(row);
+  st.score = score;
+  checkBtn.addEventListener("click", function(){ checkPart(key); });
+  resetBtn.addEventListener("click", function(){ resetPart(key); });
+  ORDER.push(key);
+  var seg = el("div", "seg");
+  hudBar.appendChild(seg);
+  segs[key] = seg;
+}
+
+/* ===========================================================
+   CORRECCION
+   =========================================================== */
+function markNode(node, ok){
+  node.classList.remove("ok", "no");
+  node.classList.add(ok ? "ok" : "no");
+}
+function checkPart(key){
+  var st = PT[key], i, j;
+  var got = 0, total = 0;
+
+  var old = st.sec.querySelectorAll(".exp");
+  for(i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+  for(i = 0; i < st.panels.length; i++){ clear(st.panels[i]); st.panels[i].hidden = true; }
+
+  for(i = 0; i < st.entries.length; i++){
+    var e = st.entries[i], allOk = true, answer = null;
+
+    if(e.kind === "input"){
+      for(j = 0; j < e.inputs.length; j++){
+        var f = e.inputs[j];
+        var ok = matches(f.el.value, f.answers);
+        markNode(f.el, ok);
+        total++;
+        if(ok) got++; else allOk = false;
+      }
+      answer = e.data.solution;
+    }
+    if(e.kind === "pick"){
+      var sel = parseInt(e.group.getAttribute("data-sel"), 10);
+      for(j = 0; j < e.btns.length; j++){
+        e.btns[j].classList.remove("on", "good", "bad");
+        if(j === e.view.correct) e.btns[j].classList.add("good");
+        else if(j === sel) e.btns[j].classList.add("bad");
+      }
+      total++;
+      if(sel === e.view.correct) got++; else allOk = false;
+      answer = e.view.options[e.view.correct];
+    }
+    if(e.kind === "match"){
+      var okL = e.select.value === e.data.letter;
+      markNode(e.select, okL);
+      total++;
+      if(okL) got++; else allOk = false;
+      for(j = 0; j < e.view.options.length; j++){
+        if(e.view.options[j].letter === e.data.letter){
+          answer = e.data.letter + ")  " + e.view.options[j].text;
+        }
+      }
+    }
+    if(e.kind === "order"){
+      var mine = e.get();
+      var okO = matches(mine, e.data.answers);
+      total++;
+      if(okO) got++; else allOk = false;
+      answer = e.data.solution;
+    }
+
+    if(e.item){
+      e.item.classList.remove("done", "failed");
+      e.item.classList.add(allOk ? "done" : "failed");
+    }
+    var boxNode = explainBox(allOk, answer, e.data.why, e.data.tip);
+    if(e.exp){
+      e.exp.appendChild(boxNode);
+    }else{
+      var wrap = el("div", "expitem");
+      wrap.appendChild(el("span", "en", String(e.data.n)));
+      wrap.appendChild(boxNode);
+      e.panel.appendChild(wrap);
+      e.panel.hidden = false;
+    }
+  }
+
+  st.score.textContent = got + " / " + total + " right";
+  st.got = got; st.total = total;
+  paintHud();
+}
+function resetPart(key){
+  var st = PT[key];
+  renderPart(key);
+  st.got = 0; st.total = 0;
+  paintHud();
+}
+function paintHud(){
+  var done = 0, all = 0, k;
+  for(var i = 0; i < ORDER.length; i++){
+    k = ORDER[i];
+    var st = PT[k], seg = segs[k];
+    seg.className = "seg";
+    if(st.total){
+      if(st.got === st.total) seg.className = "seg on";
+      else seg.className = "seg part";
+      done += st.got; all += st.total;
+    }
+  }
+  hudScore.textContent = all ? done + " / " + all + " right so far" : "nothing checked yet";
+}
+
+/* ===========================================================
+   ARRANQUE
+   =========================================================== */
+buildParts();
+paintHud();
+
+})();
+</script>
+</div>
+<footer class="cr">Copyright Prof Dan M. Mecikovsky</footer>
+</body>
+</html>
