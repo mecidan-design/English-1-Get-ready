@@ -39,7 +39,7 @@ contenido sin navegador. Si se mezclan, se pierde toda la verificación.
 
 ## Reglas que no se negocian
 
-1. Todas las páginas terminan con `Copyright Prof Dan M. Mecikovsky`.
+1. Todas las páginas terminan con `Created by Prof. Dan Mecikovsky` → https://mecidan-design.github.io/.
 2. El texto del booklet va **literal**, con sus erratas. Los defectos se
    avisan aparte, no se corrigen.
 3. Todo lo que ve el alumno, en inglés.
